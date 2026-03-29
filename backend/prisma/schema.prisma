@@ -1,0 +1,358 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── AUTH & USERS ────────────────────────────────────────
+
+enum UserPlan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model User {
+  id             String       @id @default(cuid())
+  email          String       @unique
+  name           String
+  passwordHash   String
+  avatar         String?
+  plan           UserPlan     @default(FREE)
+  status         UserStatus   @default(ACTIVE)
+  isAdmin        Boolean      @default(false)
+  suspendedAt    DateTime?
+  suspendReason  String?
+  lastActivity   DateTime     @default(now())
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  projects       Project[]
+  generations    Generation[]
+  transactions   Transaction[]
+  subscription   Subscription?
+  tokenUsage     TokenUsage[]
+  adminRole      AdminRole?
+
+  @@index([status])
+  @@index([plan])
+  @@index([email])
+}
+
+model TokenUsage {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokensUsed Int
+  period     String   // "2026-03" (monthly)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, period])
+  @@index([userId])
+}
+
+// ─── SITES & PROJECTS ────────────────────────────────────
+
+enum ProjectStatus {
+  DRAFT
+  GENERATING
+  LIVE
+  ARCHIVED
+}
+
+model Project {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  status       ProjectStatus @default(DRAFT)
+  previewUrl   String?
+  liveUrl      String?
+  generationId String?       @unique
+  generation   Generation?   @relation(fields: [generationId], references: [id])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  pages       SitePage[]
+  deployments Deployment[]
+  domains     Domain[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model SitePage {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  slug      String
+  title     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sections SiteSection[]
+
+  @@unique([projectId, slug])
+  @@index([projectId])
+}
+
+model SiteSection {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      SitePage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type      String   // "hero", "features", "testimonials", "pricing", "cta", "footer"
+  order     Int
+  props     Json     // Component props stored as JSON
+  locked    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([pageId])
+}
+
+// ─── AI GENERATIONS ──────────────────────────────────────
+
+enum GenerationStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AgentStepStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+model Generation {
+  id           String           @id @default(cuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt       String
+  status       GenerationStatus @default(QUEUED)
+  progress     Int              @default(0)
+  currentStep  String?
+  totalTokens  Int              @default(0)
+  costEstimate Decimal          @default(0) @db.Decimal(10, 6)
+  duration     Int?             // milliseconds
+  errorMessage String?
+  output       Json?            // Final assembled output
+  createdAt    DateTime         @default(now())
+  startedAt    DateTime?
+  completedAt  DateTime?
+  cancelledAt  DateTime?
+
+  project Project?
+  steps   GenerationStep[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model GenerationStep {
+  id           String          @id @default(cuid())
+  generationId String
+  generation   Generation      @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  agent        String          // "planner", "layout", "copywriting", etc.
+  status       AgentStepStatus @default(PENDING)
+  input        Json?
+  output       Json?
+  tokensUsed   Int             @default(0)
+  costEstimate Decimal         @default(0) @db.Decimal(10, 6)
+  model        String?         // Internal: "gpt-4o-mini", "claude-sonnet-4", etc.
+  provider     String?         // "openai", "anthropic", "google"
+  duration     Int?            // milliseconds
+  errorMessage String?
+  retryCount   Int             @default(0)
+  createdAt    DateTime        @default(now())
+  startedAt    DateTime?
+  completedAt  DateTime?
+
+  @@index([generationId])
+  @@index([agent])
+}
+
+// ─── API KEY VAULT ───────────────────────────────────────
+
+enum KeyStatus {
+  ACTIVE
+  DISABLED
+  REVOKED
+  RATE_LIMITED
+}
+
+model ApiKeyVault {
+  id            String    @id @default(cuid())
+  provider      String    // "openai", "anthropic", "google"
+  label         String
+  encryptedKey  String    // AES-256-GCM encrypted
+  iv            String    // Initialization vector (hex)
+  authTag       String    // GCM auth tag (hex)
+  lastFour      String    // "...ab12" for display
+  status        KeyStatus @default(ACTIVE)
+  requestsToday Int       @default(0)
+  errorsToday   Int       @default(0)
+  lastUsed      DateTime?
+  lastError     String?
+  healthScore   Int       @default(100)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  usage ApiKeyUsage[]
+
+  @@index([provider, status])
+}
+
+model ApiKeyUsage {
+  id        String      @id @default(cuid())
+  keyId     String
+  key       ApiKeyVault @relation(fields: [keyId], references: [id], onDelete: Cascade)
+  tokens    Int
+  latencyMs Int
+  success   Boolean
+  error     String?
+  createdAt DateTime    @default(now())
+
+  @@index([keyId, createdAt])
+}
+
+// ─── PAYMENTS ────────────────────────────────────────────
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  PAST_DUE
+  TRIALING
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSubId        String?            @unique
+  plan               UserPlan
+  status             SubscriptionStatus @default(ACTIVE)
+  amount             Decimal            @db.Decimal(10, 2)
+  currency           String             @default("USD")
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelledAt        DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}
+
+enum TransactionStatus {
+  SUCCESSFUL
+  DECLINED
+  REFUNDED
+  PENDING
+}
+
+model Transaction {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripePaymentId String?           @unique
+  plan            UserPlan
+  amount          Decimal           @db.Decimal(10, 2)
+  currency        String            @default("USD")
+  status          TransactionStatus
+  createdAt       DateTime          @default(now())
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ─── DEPLOYMENTS & DOMAINS ───────────────────────────────
+
+enum DeploymentStatus {
+  QUEUED
+  BUILDING
+  DEPLOYING
+  LIVE
+  FAILED
+  ROLLED_BACK
+}
+
+model Deployment {
+  id          String           @id @default(cuid())
+  projectId   String
+  project     Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status      DeploymentStatus @default(QUEUED)
+  provider    String           @default("vercel")
+  deployUrl   String?
+  buildLogs   String?          @db.Text
+  commitSha   String?
+  triggeredBy String
+  duration    Int?
+  createdAt   DateTime         @default(now())
+  completedAt DateTime?
+
+  @@index([projectId])
+  @@index([status])
+}
+
+enum DomainStatus {
+  PENDING_DNS
+  ACTIVE
+  FAILED
+  EXPIRED
+}
+
+model Domain {
+  id          String       @id @default(cuid())
+  projectId   String
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  domain      String       @unique
+  isSubdomain Boolean      @default(true)
+  status      DomainStatus @default(PENDING_DNS)
+  provider    String?
+  sslStatus   String?
+  dnsRecords  Json?
+  purchasedAt DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([projectId])
+}
+
+// ─── PLATFORM SETTINGS ───────────────────────────────────
+
+model Settings {
+  id        String   @id @default("default")
+  data      Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+enum AdminRoleLevel {
+  SUPER_ADMIN
+  ADMIN
+  VIEWER
+}
+
+model AdminRole {
+  id        String         @id @default(cuid())
+  userId    String         @unique
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level     AdminRoleLevel @default(VIEWER)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}

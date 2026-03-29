@@ -5,126 +5,188 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* Webild design tokens */
+  --background: #f5f8ff;
+  --foreground: #171717;
+  --radius: 13px;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Webild brand colors */
+  --color-blue: #4d96ff;
+  --color-blue-500: #3080ff;
+  --color-blue-700: #1447e6;
+  --color-purple: #6d33fc;
+  --color-dark-grey: #1f1d25;
+  --color-portal-dark: #000812;
+  --color-off-white: #f5f5f5cc;
+  --color-transparent-grey: #f8f9f8;
+
+  /* Fluid typography (matches webild.io vw-based scale) */
+  --text-xs: clamp(0.662rem, 0.785vw, 0.91rem);
+  --text-sm: clamp(0.723rem, 0.885vw, 1.01rem);
+  --text-base: clamp(0.843rem, 0.98vw, 1.14rem);
+  --text-lg: clamp(0.963rem, 1.13vw, 1.28rem);
+  --text-xl: clamp(1.026rem, 1.305vw, 1.45rem);
+  --text-2xl: clamp(1.205rem, 1.62vw, 1.78rem);
+  --text-3xl: clamp(1.445rem, 1.865vw, 2.04rem);
+  --text-4xl: clamp(1.687rem, 2.455vw, 2.28rem);
+  --text-5xl: clamp(2.82rem, 4.58vw, 3.8rem);
+  --text-6xl: clamp(3.2rem, 5.2vw, 4.5rem);
+  --text-7xl: clamp(3.8rem, 6vw, 5.2rem);
+  --text-section-headline: clamp(1.776rem, 3vw, 3rem);
+  --text-section-subheadline: clamp(1.205rem, 1.59vw, 1.687rem);
+
+  /* Layout width */
+  --width-content: 1152px;
+
+  /* shadcn compat tokens */
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #3080ff;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f4ff;
+  --secondary-foreground: #171717;
+  --muted: #f0f4ff;
+  --muted-foreground: #6b7280;
+  --accent: #f0f4ff;
+  --accent-foreground: #171717;
+  --destructive: #fb2c36;
+  --border: rgba(0,0,0,0.08);
+  --input: rgba(0,0,0,0.08);
+  --ring: #3080ff;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    box-sizing: border-box;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-sans);
   }
+}
+
+/* ── Webild custom utility classes ── */
+
+/* White box: gradient + shadow card */
+.white-box {
+  background: linear-gradient(#f5f8ff -35%, #f9fbff 65%);
+  box-shadow: rgba(234, 238, 248, 0.35) 0px 4px 4px 1px;
+  border-radius: 13px;
+  outline-offset: -2px;
+}
+
+/* Glass box: frosted glass effect */
+.glass-box {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  position: relative;
+}
+
+/* Content width container */
+.w-content {
+  width: min(var(--width-content), 100% - 2rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mask: fade bottom (for hero bg image) */
+.mask-fade-bottom {
+  mask-image: linear-gradient(rgb(0, 0, 0) 0%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(rgb(0, 0, 0) 0%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Mask: fade left+right edges (for horizontal carousels) */
+.mask-fade-sides {
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgb(0,0,0) 10%, rgb(0,0,0) 90%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgb(0,0,0) 10%, rgb(0,0,0) 90%, rgba(0,0,0,0) 100%);
+}
+
+/* Section typography helpers */
+.section-subheading {
+  font-size: var(--text-section-subheadline);
+  color: #3080ff;
+  font-weight: 400;
+}
+
+.section-heading {
+  font-size: var(--text-section-headline);
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 1.1;
+}
+
+/* Blue CTA button */
+.btn-blue {
+  background: linear-gradient(135deg, #4d96ff, #3080ff);
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 0.6rem 2.5rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.btn-blue:hover {
+  opacity: 0.9;
+}
+
+/* Dark section base (portal dark) */
+.section-dark {
+  background-color: var(--color-portal-dark);
+  color: #ffffff;
+}
+
+/* Gradient transition: white → portal dark */
+.gradient-to-dark {
+  background: linear-gradient(to bottom, var(--background) 0%, var(--color-portal-dark) 100%);
+}
+
+/* Footer blue gradient */
+.footer-blue {
+  background: linear-gradient(rgb(69, 145, 252) 16.5%, rgb(109, 173, 248) 101.15%);
+  border-radius: 13px 13px 0 0;
+}
+
+/* Infinite horizontal marquee for hero template cards */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-container-low: #131314;
+  --color-on-error-container: #ffa8a3;
+  --color-on-error: #490006;
+  --color-on-secondary: #290067;
+  --color-surface-dim: #0e0e0f;
+  --color-on-primary-fixed: #00363f;
+  --color-error-dim: #d7383b;
+  --color-error: #ff716c;
+  --color-on-surface: #ffffff;
+  --color-tertiary-fixed-dim: #e189e3;
+  --color-surface: #0e0e0f;
+  --color-primary-fixed-dim: #00d1ee;
+  --color-on-secondary-container: #f8f1ff;
+  --color-on-tertiary: #681a70;
+  --color-on-primary-container: #004b57;
+  --color-secondary: #ac89ff;
+  --color-on-tertiary-fixed: #3a0041;
+  --color-tertiary-container: #f096f2;
+  --color-inverse-primary: #006978;
+  --color-inverse-on-surface: #565556;
+  --color-on-tertiary-container: #5d0c65;
+  --color-secondary-fixed-dim: #ceb9ff;
+  --color-primary-container: #00e0ff;
+  --color-on-background: #ffffff;
+  --color-tertiary-fixed: #f096f2;
+  --color-on-primary: #005561;
+  --color-primary: #81e9ff;
+  --color-outline-variant: #484849;
+  --color-secondary-fixed: #dac9ff;
+  --color-background: #0e0e0f;
+  --color-primary-dim: #00d1ee;
+  --color-outline: #767576;
+  --color-error-container: #9f0519;
+  --color-surface-bright: #2c2c2d;
+  --color-surface-container-highest: #262627;
+  --color-tertiary-dim: #e189e3;
+  --color-on-surface-variant: #adaaab;
+  --color-on-tertiary-fixed-variant: #67196f;
+  --color-secondary-container: #7000ff;
+  --color-on-primary-fixed-variant: #005562;
+  --color-inverse-surface: #fcf8f9;
+  --color-tertiary: #fea4ff;
+  --color-secondary-dim: #874cff;
+  --color-surface-tint: #81e9ff;
+  --color-on-secondary-fixed-variant: #6300e2;
+  --color-on-secondary-fixed: #41009a;
+  --color-surface-variant: #262627;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-high: #201f21;
+  --color-primary-fixed: #00e0ff;
+  --color-surface-container: #1a191b;
+
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+    min-height: max(884px, 100dvh);
+  }
+}
+
+.glass-card {
+  background: rgba(38, 38, 39, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel {
+  backdrop-filter: blur(20px);
+  background: rgba(38, 38, 39, 0.6);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.primary-gradient {
+  background: linear-gradient(135deg, #81e9ff 0%, #ac89ff 100%);
+}
+
+.ai-pulse-ring {
+  box-shadow: 0 0 20px rgba(172, 137, 255, 0.3);
+}
